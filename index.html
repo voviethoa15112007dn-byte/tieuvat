@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý tiền tiêu vặt</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>💰 Tiền tiêu vặt</h1>
+        <p class="subtitle">Theo dõi chi tiêu mỗi ngày</p>
+
+        <div class="card">
+            <label>Số tiền</label>
+            <input type="number" id="money" placeholder="Ví dụ: 100000">
+            
+            <label>Nội dung</label>
+            <input type="text" id="content" placeholder="Ví dụ: Ăn sáng">
+
+            <button onclick="addExpense()">💵 Thêm khoản chi</button>
+        </div>
+
+        <div class="total">
+            <p>Tổng tiền đã chi</p>
+            <h2 id="total">0đ</h2>
+        </div>
+
+        <div class="card">
+            <h3>💸 Các khoản đã chi</h3>
+            <ul id="expenseList"></ul>
+        </div>
+
+        <button class="reset" onclick="resetAll()">🪙 Xóa tất cả</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
