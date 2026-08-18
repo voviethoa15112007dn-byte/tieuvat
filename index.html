@@ -3,37 +3,265 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quản lý tiền tiêu vặt</title>
+
+    <title>MoneyTrack - Quản lý tiền tiêu vặt</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
 </head>
+
 <body>
-    <div class="container">
-        <h1>💰 Tiền tiêu vặt</h1>
-        <p class="subtitle">Theo dõi chi tiêu mỗi ngày</p>
 
-        <div class="card">
-            <label>Số tiền</label>
-            <input type="number" id="money" placeholder="Ví dụ: 100000">
-            
-            <label>Nội dung</label>
-            <input type="text" id="content" placeholder="Ví dụ: Ăn sáng">
+    <!-- Background -->
+    <div class="background-circle circle-1"></div>
+    <div class="background-circle circle-2"></div>
 
-            <button onclick="addExpense()">💵 Thêm khoản chi</button>
-        </div>
+    <main class="container">
 
-        <div class="total">
-            <p>Tổng tiền đã chi</p>
-            <h2 id="total">0đ</h2>
-        </div>
+        <!-- HEADER -->
+        <header class="header">
 
-        <div class="card">
-            <h3>💸 Các khoản đã chi</h3>
-            <ul id="expenseList"></ul>
-        </div>
+            <div class="brand">
+                <div class="logo">
+                    💰
+                </div>
 
-        <button class="reset" onclick="resetAll()">🪙 Xóa tất cả</button>
+                <div>
+                    <h1>MoneyTrack</h1>
+                    <p>Quản lý tiền tiêu vặt mỗi ngày</p>
+                </div>
+            </div>
+
+            <div class="today">
+                <span>📅</span>
+                <span id="currentDate"></span>
+            </div>
+
+        </header>
+
+
+        <!-- SUMMARY -->
+        <section class="summary-grid">
+
+            <div class="summary-card main-card">
+
+                <div class="summary-top">
+                    <span class="summary-label">
+                        💸 Tổng tiền đã tiêu
+                    </span>
+
+                    <span class="card-icon">
+                        ↗
+                    </span>
+                </div>
+
+                <h2 id="total">0đ</h2>
+
+                <p class="summary-description">
+                    Tổng chi tiêu trong ngày hôm nay
+                </p>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-top">
+                    <span class="summary-label">
+                        🧾 Số giao dịch
+                    </span>
+
+                    <span class="small-icon purple">
+                        #
+                    </span>
+                </div>
+
+                <h3 id="expenseCount">0</h3>
+
+                <p class="summary-description">
+                    Khoản chi đã ghi nhận
+                </p>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-top">
+                    <span class="summary-label">
+                        📊 Trung bình
+                    </span>
+
+                    <span class="small-icon orange">
+                        ≈
+                    </span>
+                </div>
+
+                <h3 id="average">0đ</h3>
+
+                <p class="summary-description">
+                    Chi tiêu trung bình / khoản
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTENT -->
+        <section class="content-grid">
+
+            <!-- ADD EXPENSE -->
+            <div class="panel add-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>Thêm khoản chi</h2>
+
+                        <p>
+                            Ghi lại khoản tiền bạn vừa sử dụng
+                        </p>
+                    </div>
+
+                    <div class="panel-icon">
+                        +
+                    </div>
+
+                </div>
+
+
+                <form id="expenseForm">
+
+                    <div class="input-group">
+
+                        <label for="money">
+                            Số tiền
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span>₫</span>
+
+                            <input
+                                type="number"
+                                id="money"
+                                placeholder="Ví dụ: 20000"
+                                min="1"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="content">
+                            Nội dung
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span>📝</span>
+
+                            <input
+                                type="text"
+                                id="content"
+                                placeholder="Ví dụ: Ăn sáng"
+                                maxlength="50"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" class="add-button">
+                        <span>＋</span>
+                        Thêm khoản chi
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- EXPENSE LIST -->
+            <div class="panel history-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>Lịch sử chi tiêu</h2>
+
+                        <p>
+                            Những khoản tiền bạn đã sử dụng
+                        </p>
+                    </div>
+
+                    <div class="history-count" id="historyCount">
+                        0 khoản
+                    </div>
+
+                </div>
+
+
+                <div id="emptyState" class="empty-state">
+
+                    <div class="empty-icon">
+                        🧾
+                    </div>
+
+                    <h3>Chưa có khoản chi nào</h3>
+
+                    <p>
+                        Hãy thêm khoản chi đầu tiên của bạn.
+                    </p>
+
+                </div>
+
+
+                <ul id="expenseList"></ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+
+            <button class="reset-button" onclick="resetAll()">
+                🗑 Xóa toàn bộ dữ liệu
+            </button>
+
+            <p>
+                MoneyTrack • Quản lý chi tiêu thông minh
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- Toast -->
+    <div id="toast" class="toast">
+        <span>✓</span>
+        <span id="toastMessage">Đã thêm khoản chi</span>
     </div>
 
+
     <script src="script.js"></script>
+
 </body>
 </html>
